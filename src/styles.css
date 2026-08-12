@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: roboto;
+}
+
+:root{
+    --cor-primaria:#92400E;
+    --cor-secundaria:#0369a1;
+    --branca:#ffffff;
+    --cor-botao1: #0369a1;
+    --cor-botao2:#f97316;
+    --cor01:#166534;
+    --cor02:#facc15;
+}
