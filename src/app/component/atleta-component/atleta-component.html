@@ -20,11 +20,25 @@
       maxlength="80"
       placeholder="Informe seu cpf"
     />
-    <label for="nome">Nome</label>
-    <input type="text" name="sexo" id="sexoM" class="btnSelecao" value="M" />Masculino
-    <input type="text" name="sexo" id="sexoF" class="btnSelecao" value="F" />Feminino
-    <input type="text" name="sexo" id="sexoN" class="btnSelecao" value="N" />Não se Identificar
 
+    <label>Sexo</label>
+
+    <div id="opcoes-sexo">
+      <label>
+        <input type="radio" name="sexo" id="sexoM" value="M" />
+        Masculino
+      </label>
+
+      <label>
+        <input type="radio" name="sexo" id="sexoF" value="F" />
+        Feminino
+      </label>
+
+      <label>
+        <input type="radio" name="sexo" id="sexoN" value="N" />
+        Não se Identificar
+      </label>
+    </div>
     <label for="cep">CEP</label>
     <input
       type="text"
@@ -73,8 +87,8 @@
       placeholder="Informe seu uf"
     />
     <div id="div-btns">
-        <button type="submit" id="btnAdd">Cadastrar atleta</button>
-        <button type="reset" id="btnLimpar">Cadastrar atleta</button>
+      <button type="submit" id="btnAdd">Cadastrar atleta</button>
+      <button type="reset" id="btnLimpar">limpar</button>
     </div>
   </form>
 </div>
