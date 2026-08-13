@@ -4,6 +4,7 @@
     <input
       type="text"
       name="nome"
+      [(ngModel)]="nome"
       id="nome"
       class="input01"
       required
@@ -14,6 +15,7 @@
     <input
       type="text"
       name="cpf"
+      [(ngModel)]="cpf"
       id="cpf"
       class="input02"
       required
@@ -25,17 +27,17 @@
 
     <div id="opcoes-sexo">
       <label>
-        <input type="radio" name="sexo" id="sexoM" value="M" />
+        <input type="radio" name="sexo" id="sexoM" value="M" [(ngModel)]="sexo" />
         Masculino
       </label>
 
       <label>
-        <input type="radio" name="sexo" id="sexoF" value="F" />
+        <input type="radio" name="sexo" id="sexoF" value="F" [(ngModel)]="sexo" />
         Feminino
       </label>
 
       <label>
-        <input type="radio" name="sexo" id="sexoN" value="N" />
+        <input type="radio" name="sexo" id="sexoN" value="N" [(ngModel)]="sexo" />
         Não se Identificar
       </label>
     </div>
@@ -43,6 +45,7 @@
     <input
       type="text"
       name="cep"
+      [(ngModel)]="cep"
       id="cep"
       class="input02"
       required
@@ -53,6 +56,7 @@
     <input
       type="text"
       name="rua-logradouro"
+      [(ngModel)]="ruaLogradouro"
       id="rua-logradouro"
       class="input01"
       required
@@ -62,6 +66,7 @@
     <input
       type="text"
       name="cidade"
+      [(ngModel)]="cidade"
       id="cidade"
       class="input02"
       required
@@ -71,6 +76,7 @@
     <input
       type="text"
       name="bairro"
+      [(ngModel)]="bairro"
       id="bairro"
       class="input02"
       required
@@ -80,6 +86,7 @@
     <input
       type="text"
       name="uf"
+      [(ngModel)]="uf"
       id="uf"
       class="input02"
       required
@@ -87,7 +94,7 @@
       placeholder="Informe seu uf"
     />
     <div id="div-btns">
-      <button type="submit" id="btnAdd">Cadastrar atleta</button>
+      <button type="button" id="btnAdd" (click)="exibeDados()">Cadastrar atleta</button>
       <button type="reset" id="btnLimpar">limpar</button>
     </div>
   </form>
