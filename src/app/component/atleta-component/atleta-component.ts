@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AtletaService } from '../../service/atleta-service';
 
 @Component({
   selector: 'app-atleta-component',
@@ -10,16 +11,45 @@ import { FormsModule } from '@angular/forms';
 export class AtletaComponent {
   //declaração dos atributos do componente
   nome = '';
-  cpf = '';
+  cpf = 0;
   sexo = '';
-  cep = '';
+  cep = 0;
   ruaLogradouro = '';
   bairro = '';
   cidade = '';
   uf = '';
 
+  //declaração do construtor
+  constructor(private atletaService: AtletaService) {}
   //declaração de funções
   exibeDados() {
     console.log(this.nome, this.cpf, this.sexo, this.ruaLogradouro, this.bairro, this.cidade);
+  }
+
+  salvarAtleta() {
+    const pessoaAtleta = new Pessoa();
+    pessoaAtleta.nome = this.nome;
+    pessoaAtleta.cpf = this.cpf;
+    pessoaAtleta.sexo = this.sexo;
+    pessoaAtleta.cep = this.cep;
+    pessoaAtleta.ruaLogradouro = this.ruaLogradouro;
+    pessoaAtleta.bairro = this.bairro;
+    pessoaAtleta.cidade = this.cidade;
+    pessoaAtleta.uf = this.uf;
+
+    this.atletaService.adicionar(pessoaAtleta);
+
+    this.atletaService.listar()
+  }
+
+  limparLimpar() {
+    this.nome = ''
+    this.sexo = ''
+    this.cpf = 0
+    this.cep = 0
+    this.ruaLogradouro = ''
+    this.bairro = ''
+    this.cidade = ''
+    this.uf = ''
   }
 }

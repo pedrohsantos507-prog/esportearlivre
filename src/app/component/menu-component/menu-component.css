@@ -1,50 +1,48 @@
-#cabecalho,
-#logo, #menu-ul{
-    display: flex;
-    align-items: center;
-}
-
-#logo, #menu-ul{
-    justify-content: center;
-}
-
 #cabecalho {
-  background-color: var(--cor-secundaria);  
-  width: 1000px;
-  height: 150px;
-  margin: 20px, auto;
-  padding: 15px;
-  display: flex;
-  justify-content: space-between;
-}
+  background-color: #3675a8;
+  min-height: 60px;
 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 40px;
+  font-family: Arial, sans-serif;
+}
 
 #logo {
-    width: 120px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
 }
+
+#titulo-logo {
+  background-color: #3675a8;
+  color: #d6d92c;
+  border: 2px solid #8a9b25;
+
+  padding: 3px 6px;
+  margin-left: 4px;
+}
+
 #menu-ul {
-  width: 790px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
   list-style: none;
-  justify-content: right;
+  margin: 0;
+  padding: 0;
+
+  gap: 20px;
 }
 
 .link-menu {
+  color: white;
   text-decoration: none;
-  padding: 0px 20px;
-  font-size: 16px;
-  color: var(--branca);
-  transition: 0.5s ease;
+  font-size: 14px;
 }
 
-.link-menu:hover{
-    opacity: 0.5;
-}
-
-#titulo-logo{
-    text-transform: uppercase;
-    color: var(--cor02);
-    border: 1px solid var(--cor02);
-    padding: 5px;
-    margin: 0px 4px;
-    letter-spacing: 5px;
+.link-menu:hover {
+  text-decoration: underline;
 }
