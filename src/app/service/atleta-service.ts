@@ -1,17 +1,17 @@
 import { Injectable } from '@angular/core';
-import { Pessoa } from '../models/pessoa';
+import { Atleta } from '../models/atleta';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AtletaService {
-  private atletas: Pessoa[] = [];
+  private atletas: Atleta[] = [];
 
-  adicionar(pessoa: Pessoa) {
+  adicionar(atleta: Atleta) {
     //armengue para gerar o id
-    pessoa.id = this.atletas.length + 1;
+    atleta.id = this.atletas.length + 1;
 
-    this.atletas.push(pessoa);
+    this.atletas.push(atleta);
   }
   listar() {
     console.table(this.atletas);
@@ -24,11 +24,11 @@ export class AtletaService {
   removeEventListener(posicaoArray: number) {
     this.atletas.splice(1, posicaoArray);
   }
-  alterar(pessoa: Pessoa) {
-    let posArray = this.localizarAtleta(pessoa.id);
+  alterar(atleta: Atleta) {
+    let posArray = this.localizarAtleta(atleta.id);
 
     if (posArray >= 0) {
-      this.atletas[posArray] = pessoa;
+      this.atletas[posArray] = atleta;
     }
   }
 }

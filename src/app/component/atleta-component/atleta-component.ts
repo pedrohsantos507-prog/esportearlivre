@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtletaService } from '../../service/atleta-service';
+import { Atleta } from '../../models/atleta';
 
 @Component({
   selector: 'app-atleta-component',
@@ -27,7 +28,7 @@ export class AtletaComponent {
   }
 
   salvarAtleta() {
-    const pessoaAtleta = new Pessoa();
+    const pessoaAtleta = new Atleta();
     pessoaAtleta.nome = this.nome;
     pessoaAtleta.cpf = this.cpf;
     pessoaAtleta.sexo = this.sexo;

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './component/home-component/home-component';
 import { AtletaComponent } from './component/atleta-component/atleta-component';
+import { Cadastrarcorrida } from './component/cadastrarcorrida/cadastrarcorrida';
 
 export const routes: Routes = [
   {
@@ -15,5 +16,9 @@ export const routes: Routes = [
   {
     path: 'cadastroatleta',
     component: AtletaComponent,
+  },
+  {
+    path: 'cadastrarcorrida',
+    component: Cadastrarcorrida,
   },
 ];
