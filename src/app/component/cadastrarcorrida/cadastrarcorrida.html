@@ -1,23 +1,40 @@
 <div>
-  <h1>Cadastro da Corrida</h1>
-  <form id="div-form">
-    <label for="descricaoCorrida">Descrição Corrida</label>
+  <h1>Cadastro de Corrida</h1>
+
+  <form id="div-form" (ngSubmit)="cadastrarCorrida()">
+    <label for="descricaoCorrida">Descrição da Corrida</label>
+
     <textarea
       class="div-form"
       name="descricaoCorrida"
       id="descricaoCorrida"
       cols="30"
       rows="10"
-      placeholder="Ex: 15° maratona de sergipe"
+      placeholder="Ex: 5ª Maratona Noturna da Cidade"
+      [(ngModel)]="descricaoCorrida"
+      required
     ></textarea>
-    <label for="data">Data</label>
-    <input type="date" name="data" id="data" class="input02" />
 
-    <label for="distanciasDisponiveis">Distancias Disponiveis</label>
+    <label for="data">Data da Corrida</label>
 
-    <label for="5km"> <input type="checkbox" id="5km" />5km</label>
-    <label for="15km"> <input type="checkbox" id="15km" />15km</label>
-    <label for="25km"> <input type="checkbox" id="25km" />25km</label>
+    <input type="date" name="data" id="data" class="input02" [(ngModel)]="data" required />
+
+    <label>Distâncias Disponíveis</label>
+
+    <label for="5km">
+      <input type="checkbox" id="5km" name="distancia5km" [(ngModel)]="distancia5km" />
+      5km
+    </label>
+
+    <label for="10km">
+      <input type="checkbox" id="10km" name="distancia10km" [(ngModel)]="distancia10km" />
+      10km
+    </label>
+
+    <label for="25km">
+      <input type="checkbox" id="25km" name="distancia25km" [(ngModel)]="distancia25km" />
+      25km
+    </label>
 
     <button type="submit" id="btnAdd">Cadastrar Corrida</button>
   </form>
