@@ -18,7 +18,7 @@ export class AtletaService {
     return this.atletas;
   }
   private localizarAtleta(idAtleta: number) {
-    return this.atletas.findIndex(elem => elem.id === idAtleta);
+    return this.atletas.findIndex((elem) => elem.id === idAtleta);
   }
 
   removeEventListener(posicaoArray: number) {
@@ -32,7 +32,7 @@ export class AtletaService {
     }
   }
 }
-***************atletaservice******************
+/*
 
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -161,7 +161,6 @@ export class AtletaService {
       this.atletas[posArray] = pessoa
     }
 
-  }*/
-
+  }
 }
-
+  */
