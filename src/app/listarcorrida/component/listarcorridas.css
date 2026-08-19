@@ -1,0 +1,107 @@
+/* Estrutura geral */
+main {
+  background-color: #f4f6f8;
+  min-height: 100vh;
+  padding: 30px;
+}
+
+/* Cabeçalho */
+header {
+  background-color: #20283d;
+  color: white;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  border-radius: 5px;
+}
+
+.logo {
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Área da lista */
+.lista-corridas {
+  background-color: white;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Título */
+h1 {
+  font-size: 22px;
+  color: #20283d;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e1e5ea;
+  padding-bottom: 15px;
+}
+
+/* Tabela */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: #f1f4f7;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 1px solid #e1e5ea;
+  font-size: 14px;
+}
+
+th {
+  color: #4b5563;
+  font-weight: bold;
+}
+
+td {
+  color: #4b5563;
+}
+
+/* Link de inscrição */
+td a {
+  color: #7c3aed;
+  margin-right: 12px;
+}
+
+td a:hover {
+  color: #5b21b6;
+}
+
+/* Botão */
+button {
+  background-color: #5368e8;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #4055d0;
+}

@@ -1,15 +1,32 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+interface Corrida {
+  descricaoCorrida: string;
+  data: string;
+  distanciasDisponiveis: string[];
+}
 
 @Component({
-  selector: 'app-listarcorridas',
-  imports: [],
-  templateUrl: './listarcorridas.html',
-  styleUrl: './listarcorridas.css',
+  selector: 'app-lista-corrida',
+  imports: [RouterLink],
+  templateUrl: './lista-corrida.html',
+  styleUrl: './lista-corrida.css',
 })
-export class listarcorridas {}
-
-
-
+export class ListaCorrida {
+  listaCorridas: Corrida[] = [
+    {
+      descricaoCorrida: 'Circuito das Estações - Etapa Verão',
+      data: '15/11/2026',
+      distanciasDisponiveis: ['5km', '10km'],
+    },
+    {
+      descricaoCorrida: 'Desafio das Montanhas',
+      data: '05/12/2026',
+      distanciasDisponiveis: ['5km', '10km', '25km'],
+    },
+  ];
+}
 
 /*import { Component, signal } from '@angular/core';
 import { AtletaService } from '../../service/atleta-service';
