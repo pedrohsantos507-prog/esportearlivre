@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 interface Corrida {
   descricaoCorrida: string;
@@ -8,13 +8,13 @@ interface Corrida {
 }
 
 @Component({
-  selector: 'app-lista-corrida',
-  imports: [RouterLink],
-  templateUrl: './lista-corrida.html',
-  styleUrl: './lista-corrida.css',
+  selector: 'app-listarcorridas',
+  imports: [FormsModule],
+  templateUrl: './listarcorridas.html',
+  styleUrl: './listarcorridas.css',
 })
-export class ListaCorrida {
-  listaCorridas: Corrida[] = [
+export class ListarCorridas {
+  listarCorridas: Corrida[] = [
     {
       descricaoCorrida: 'Circuito das Estações - Etapa Verão',
       data: '15/11/2026',

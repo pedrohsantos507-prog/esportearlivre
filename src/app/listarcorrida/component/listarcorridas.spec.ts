@@ -1,22 +1,22 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { listarcorridas } from './listarcorridas';
+import { ListarCorridas } from './listarcorridas';
 
 describe('Component', () => {
-  let component: listarcorridas;
-  let fixture: ComponentFixture<listarcorridas>;
+  let component: ListarCorridas;
+  let fixture: ComponentFixture<ListarCorridas>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [listarcorridas],
+      imports: [ListarCorridas],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(listarcorridas);
+    fixture = TestBed.createComponent(ListarCorridas);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(listarcorridas).toBeTruthy();
+    expect(ListarCorridas).toBeTruthy();
   });
 });
