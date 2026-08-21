@@ -1,29 +1,59 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-
-interface Corrida {
-  descricaoCorrida: string;
-  data: string;
-  distanciasDisponiveis: string[];
-}
+import { Component, signal } from '@angular/core';
+import { Corridas } from '../../models/corrida';
+import { Router } from '@angular/router';
+import { CorridaService } from '../../service/corrida/corrida-service';
 
 @Component({
-  selector: 'app-listarcorridas',
-  imports: [FormsModule],
-  templateUrl: './listarcorridas.html',
-  styleUrl: './listarcorridas.css',
+  selector: 'app-lista-corridas',
+  imports: [],
+  templateUrl: './listacorridas.html',
+  styleUrl: './listacorridas.css',
 })
-export class ListarCorridas {
-  listarCorridas: Corrida[] = [
-    {
-      descricaoCorrida: 'Circuito das Estações - Etapa Verão',
-      data: '15/11/2026',
-      distanciasDisponiveis: ['5km', '10km'],
-    },
-    {
-      descricaoCorrida: 'Desafio das Montanhas',
-      data: '05/12/2026',
-      distanciasDisponiveis: ['5km', '10km', '25km'],
-    },
-  ];
+export class listacorridas {
+  listaCorridas = signal<Corridas[]>([]);
+
+  //DECLARAÇÃO CONSTRUTOR
+  constructor(
+    private router: Router,
+    private http: CorridaService,
+  ) {}
+
+  //EXECUTAR INSTRUÇÕES AO CARREGAR CRIAR O COMPONENTE
+  ngOnInit() {
+    this.listarcorridas();
+  }
+
+  //listar as corridas
+  listarcorridas() {
+    this.http.listarCorridas().subscribe({
+      next: (dados) => {
+        //this.listaCorridas = [...dados].sort((a, b) => a.nome.localeCompare(b.nome))
+        this.listaCorridas.set([...dados].sort());
+      },
+      error: (msgErro) => {
+        console.log('Erro ao cadastrar  o corrida ', msgErro);
+      },
+    });
+  }
+
+  //excluir corrida
+  excluirCorridas(corridas: Corridas) {
+    if (confirm(`Deseja excluir ${} da competição? `)) {
+      this.http.excluirCorrida().subscribe({
+        next: (dados) => {
+          this.listarcorridas();
+
+          console.log('corrida excluída com Sucesso ', dados);
+        },
+        error: (msgErro) => {
+          console.log('Erro ao Excluir  a corrida ', msgErro);
+        },
+      });
+    }
+  }
+
+  //ALTERAR DADOS
+  buscarCorridas(idcorridas: Corridas) {
+    this.router.navigate(['/cadastrocorridas', idcorridas]);
+  }
 }

@@ -11,13 +11,13 @@
       cols="30"
       rows="10"
       placeholder="Ex: 5ª Maratona Noturna da Cidade"
-      [(ngModel)]="descricaoCorrida"
+      [(ngModel)]="descricao_corrida"
       required
     ></textarea>
 
     <label for="data">Data da Corrida</label>
 
-    <input type="date" name="data" id="data" class="input02" [(ngModel)]="data" required />
+    <input type="date" name="data" id="data" class="input02" [(ngModel)]="data_corrida" required />
 
     <label>Distâncias Disponíveis</label>
 
@@ -26,9 +26,9 @@
       5km
     </label>
 
-    <label for="10km">
-      <input type="checkbox" id="10km" name="distancia10km" [(ngModel)]="distancia10km" />
-      10km
+    <label for="15km">
+      <input type="checkbox" id="15km" name="distancia15km" [(ngModel)]="distancia15km" />
+      15km
     </label>
 
     <label for="25km">
