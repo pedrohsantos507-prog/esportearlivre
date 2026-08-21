@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Atleta } from '../../models/atleta';
 
 @Component({
   selector: 'app-cadastrarcorrida',
@@ -16,11 +17,11 @@ export class Cadastrarcorrida {
   distancia25km: boolean = false;
 
   cadastrarCorrida() {
-    console.log('Descrição:', this.descricaoCorrida);
-    console.log('Data:', this.data);
-
-    console.log('5km:', this.distancia5km);
-    console.log('10km:', this.distancia10km);
-    console.log('25km:', this.distancia25km);
+    const cadastroCorrida = new ();
+    cadastroCorrida.descricaoCorrida = this.descricaoCorrida;
+    cadastroCorrida.data = this.data;
+    cadastroCorrida.distancia5km = this.distancia5km;
+    cadastroCorrida.distancia10km = this.distancia10km;
+    cadastroCorrida.distancia25km = this.distancia25km;
   }
 }

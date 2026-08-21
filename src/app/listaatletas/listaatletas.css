@@ -1,0 +1,76 @@
+#div-lista {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  #div-lista h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+  }
+  
+  #lista-atletas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .item-atletas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f8f8f8;
+  }
+  
+  .dados-atleta {
+    font-size: 16px;
+    color: #333;
+    flex: 1;
+  }
+  
+  .links-lista {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .links-lista a {
+    padding: 8px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .lnk-editar {
+    background-color: #007bff;
+    color: white;
+  }
+  
+  .lnk-editar:hover {
+    background-color: #0056b3;
+  }
+  
+  .lnk-excluir {
+    background-color: #dc3545;
+    color: white;
+  }
+  
+  .lnk-excluir:hover {
+    background-color: #a71d2a;
+  }
+  
+  .div-item-pessoa {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    font-size: 18px;
+  }

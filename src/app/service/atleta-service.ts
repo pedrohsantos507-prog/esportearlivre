@@ -1,132 +1,47 @@
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 import { Atleta } from '../models/atleta';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AtletaService {
-  private atletas: Atleta[] = [];
-
-  adicionar(atleta: Atleta) {
-    //armengue para gerar o id
-    atleta.id = this.atletas.length + 1;
-
-    this.atletas.push(atleta);
-  }
-  listar() {
-    console.table(this.atletas);
-    return this.atletas;
-  }
-  private localizarAtleta(idAtleta: number) {
-    return this.atletas.findIndex((elem) => elem.id === idAtleta);
-  }
-
-  removeEventListener(posicaoArray: number) {
-    this.atletas.splice(1, posicaoArray);
-  }
-  alterar(atleta: Atleta) {
-    let posArray = this.localizarAtleta(atleta.id);
-
-    if (posArray >= 0) {
-      this.atletas[posArray] = atleta;
-    }
-  }
-}
-/*
-
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
-import { Atleta } from '../models/Atleta';
-
-@Injectable({
-  providedIn: 'root',
-})
-export class AtletaService {
   //DECLARAÇÃO CONSTRUTOR
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   //ADICIONAR NA API
   adicionarAtleta(atleta: Atleta): Observable<Atleta> {
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta`
+    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta`;
 
-    return this.http.post<Atleta>(urlApi, atleta)
+    return this.http.post<Atleta>(urlApi, atleta);
   }
 
   //LISTAR ATLETAS NA API
   listarAtletas(): Observable<Atleta[]> {
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta`
+    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta`;
 
-    return this.http.get<Atleta[]>(urlApi)
+    return this.http.get<Atleta[]>(urlApi);
   }
 
   //LISTAR ATLETA
-  listarAtleta(idAtleta: number):Observable<Atleta>{
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/${idAtleta}`
+  listarAtleta(idAtleta: number): Observable<Atleta> {
+    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/${idAtleta}`;
 
-    return this.http.get<Atleta>(urlApi)
+    return this.http.get<Atleta>(urlApi);
   }
 
   //EXCLUIR NA API
-  exluirAtleta(atleta: Atleta): Observable<Atleta> {
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/${atleta.id}`
+  excluirAtleta(atleta: Atleta): Observable<Atleta> {
+    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/${atleta.id}`;
 
-    return this.http.delete<Atleta>(urlApi)
+    return this.http.delete<Atleta>(urlApi);
   }
 
   //ALTERAR NA API
-  alterarAtleta(atleta: Atleta):Observable<Atleta>{
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/${atleta.id}`
+  alterarAtleta(atleta: Atleta): Observable<Atleta> {
+    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/${atleta.id}`;
 
-    return this.http.put<Atleta>(urlApi, atleta)
+    return this.http.put<Atleta>(urlApi, atleta);
   }
-/*
-  import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
-import { Atleta } from '../models/Atleta';
-
-@Injectable({
-  providedIn: 'root',
-})
-export class AtletaService {
-  //DECLARAÇÃO CONSTRUTOR
-  constructor(private http: HttpClient) { }
-
-  //ADICIONAR NA API
-  adicionarAtleta(atleta: Atleta): Observable<Atleta> {
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta`
-
-    return this.http.post<Atleta>(urlApi, atleta)
-  }
-
-  //LISTAR ATLETAS NA API
-  listarAtletas(): Observable<Atleta[]> {
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta`
-
-    return this.http.get<Atleta[]>(urlApi)
-  }
-
-  //LISTAR ATLETA
-  listarAtleta(idAtleta: number):Observable<Atleta>{
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/${idAtleta}`
-
-    return this.http.get<Atleta>(urlApi)
-  }
-
-  //EXCLUIR NA API
-  exluirAtleta(atleta: Atleta): Observable<Atleta> {
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/${atleta.id}`
-
-    return this.http.delete<Atleta>(urlApi)
-  }
-
-  //ALTERAR NA API
-  alterarAtleta(atleta: Atleta):Observable<Atleta>{
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/${atleta.id}`
-
-    return this.http.put<Atleta>(urlApi, atleta)
-  }
-
 }
-  */
