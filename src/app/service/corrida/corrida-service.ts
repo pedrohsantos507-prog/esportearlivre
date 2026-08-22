@@ -23,15 +23,15 @@ export class CorridaService {
   }
   //listar uma corrida
   listarCorrida(idcorridas: number): Observable<Corridas> {
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/corrida`;
+    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/corrida/${idcorridas}`;
 
     return this.http.get<Corridas>(urlApi);
   }
   //excluir uma corrida
   excluirCorrida(idcorridas: number): Observable<Corridas> {
-    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/corrida`;
+    const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/corrida/${idcorridas}`;
 
-    return this.http.get<Corridas>(urlApi);
+    return this.http.delete<Corridas>(urlApi);
   }
   //alterar corrida
   alterarCorrida(corridas: Corridas): Observable<Corridas> {

@@ -1,0 +1,49 @@
+<header>
+  <div class="logo">RunSports</div>
+</header>
+
+<main>
+  <section class="listar-corridas">
+    <h1>Corridas Disponíveis</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Descrição</th>
+          <th>Data</th>
+          <th>Distâncias</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (corrida of listaCorridas(); track corrida.id) {
+          <tr>
+            <td>{{ corrida.descricao_corrida }}</td>
+
+            <td>{{ corrida.data_corrida }}</td>
+
+            <td>
+              @if (corrida.distancia5km) {
+                5km
+              }
+
+              @if (corrida.distancia15km) {
+                15km
+              }
+
+              @if (corrida.distancia25km) {
+                25km
+              }
+            </td>
+
+            <td>
+              <a href="#">Inscrever-se</a>
+              <button>Inscrever-se</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</main>

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
-import { AtletaService } from '../service/atleta-service';
-import { Atleta } from '../models/atleta';
+import { AtletaService } from '../../service/atleta-service';
+import { Atleta } from '../../models/atleta';
 import { Router } from '@angular/router';
 
 @Component({

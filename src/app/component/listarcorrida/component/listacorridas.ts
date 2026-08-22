@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
-import { Corridas } from '../../models/corrida';
+import { Corridas  } from '../../../models/corrida';
 import { Router } from '@angular/router';
-import { CorridaService } from '../../service/corrida/corrida-service';
+import { CorridaService } from '../../../service/corrida/corrida-service';
 
 @Component({
   selector: 'app-lista-corridas',
@@ -28,25 +28,25 @@ export class listacorridas {
     this.http.listarCorridas().subscribe({
       next: (dados) => {
         //this.listaCorridas = [...dados].sort((a, b) => a.nome.localeCompare(b.nome))
-        this.listaCorridas.set([...dados].sort());
+        this.listaCorridas.set([...dados]);
       },
       error: (msgErro) => {
-        console.log('Erro ao cadastrar  o corrida ', msgErro);
+        console.log('Erro ao cadastrar a corrida ', msgErro);
       },
     });
   }
 
   //excluir corrida
   excluirCorridas(corridas: Corridas) {
-    if (confirm(`Deseja excluir ${} da competição? `)) {
-      this.http.excluirCorrida().subscribe({
+    if (confirm(`Deseja excluir ${corridas.descricao_corrida} da competição? `)) {
+      this.http.excluirCorrida(corridas.id).subscribe({
         next: (dados) => {
           this.listarcorridas();
 
           console.log('corrida excluída com Sucesso ', dados);
         },
         error: (msgErro) => {
-          console.log('Erro ao Excluir  a corrida ', msgErro);
+          console.log('Erro ao Excluir a corrida ', msgErro);
         },
       });
     }

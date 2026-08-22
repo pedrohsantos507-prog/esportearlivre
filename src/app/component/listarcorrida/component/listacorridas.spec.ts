@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ListarCorridas } from './listarcorridas';
+import { ListarCorridas } from './listacorridas';
 
 describe('Component', () => {
   let component: ListarCorridas;
