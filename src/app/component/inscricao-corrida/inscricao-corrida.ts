@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
+import { Atleta } from '../../models/atleta';
+import { AtletaService } from '../../service/atleta-service';
 import { Corridas } from '../../models/corrida';
 import { CorridaService } from '../../service/corrida/corrida-service';
 
@@ -21,12 +23,16 @@ export class InscricaoCorrida {
   categoria: string = '';
   termosAceitos: boolean = false;
 
+  listaAtletas = signal<Atleta[]>([]);
+
   constructor(
     private route: ActivatedRoute,
     private corridaService: CorridaService,
+    private atletaService: AtletaService,
   ) {}
 
   ngOnInit(): void {
+    this.listarAtletas();
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
     if (id) {
@@ -34,6 +40,16 @@ export class InscricaoCorrida {
     }
   }
 
+  listarAtletas(): void {
+    this.atletaService.listarAtletas().subscribe({
+      next: (dados) => {
+        this.listaAtletas.set([...dados].sort((a, b) => a.nome.localeCompare(b.nome)));
+      },
+      error: (erro) => {
+        console.log('erro ao listar atleta:', erro);
+      },
+    });
+  }
   buscarCorrida(id: number): void {
     this.corridaService.listarCorrida(id).subscribe({
       next: (dados) => {

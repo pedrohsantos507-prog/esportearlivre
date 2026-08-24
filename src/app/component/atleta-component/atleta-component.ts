@@ -14,6 +14,7 @@ export class AtletaComponent {
   //DELCARAÇÃO DOS ATRIBUTOS DO COMPONENTE
   id = 0;
   nome = '';
+  dataNascimento = '';
   cpf = 0;
   sexo = '';
   cep = 0;
@@ -36,6 +37,7 @@ export class AtletaComponent {
   exibeDados() {
     console.log(
       this.nome,
+      this.dataNascimento,
       this.cpf,
       this.sexo,
       this.ruaLogradouro,
@@ -59,6 +61,7 @@ export class AtletaComponent {
       next: (objAtleta) => {
         this.id = objAtleta.id;
         this.nome = objAtleta.nome;
+        this.dataNascimento = objAtleta.dataNascimento;
         this.cpf = objAtleta.cpf;
         this.sexo = objAtleta.sexo;
         this.cep = objAtleta.cep;
@@ -78,6 +81,7 @@ export class AtletaComponent {
   enviaDadosAtleta() {
     const pessoaAtleta = new Atleta();
     pessoaAtleta.nome = this.nome;
+    pessoaAtleta.dataNascimento = this.dataNascimento;
     pessoaAtleta.cpf = this.cpf;
     pessoaAtleta.sexo = this.sexo;
     pessoaAtleta.cep = this.cep;
@@ -126,6 +130,7 @@ export class AtletaComponent {
 
   limparAtributos() {
     this.nome = '';
+    this.dataNascimento = '';
     this.cpf = 0;
     this.sexo = '';
     this.cep = 0;

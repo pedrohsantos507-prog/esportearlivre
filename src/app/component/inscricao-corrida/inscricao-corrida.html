@@ -10,7 +10,7 @@
         <select id="atleta" name="atleta" [(ngModel)]="atletaSelecionado">
           <option value="">Selecione o atleta</option>
 
-          @for (atleta of Listaatletas; track atleta.id) {
+          @for (atleta of listaAtletas(); track atleta.id) {
             <option [value]="atleta.id">
               {{ atleta.nome }}
             </option>
@@ -84,7 +84,7 @@
           id="categoria"
           name="categoria"
           [(ngModel)]="categoria"
-          placeholder="Ex: Geral Masculino / 30-39 anos"
+          placeholder="Ex: Masculino / Feminino"
         />
       </div>
 

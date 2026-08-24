@@ -17,6 +17,10 @@ export class ListaCorridas {
     private router: Router,
     private http: CorridaService,
   ) {}
+  //inscrição de corridas
+  inscrever(corrida: Corridas) {
+    this.router.navigate(['/inscricao-corrida', corrida.id]);
+  }
 
   //EXECUTAR INSTRUÇÕES AO CARREGAR O COMPONENTE
   ngOnInit() {
@@ -37,9 +41,9 @@ export class ListaCorridas {
   }
 
   //excluir corrida
-  excluirCorridas(corridas: Corridas) {
-    if (confirm(`Deseja excluir ${corridas.descricao_corrida} da competição? `)) {
-      this.http.excluirCorrida(corridas.id).subscribe({
+  excluir(corrida: Corridas) {
+    if (confirm(`Deseja excluir ${corrida.descricao_corrida} da competição? `)) {
+      this.http.excluirCorrida(corrida.id).subscribe({
         next: (dados) => {
           this.listarcorridas();
 

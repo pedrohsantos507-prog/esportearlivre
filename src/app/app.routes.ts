@@ -33,7 +33,7 @@ export const routes: Routes = [
     component: ListaCorridas,
   },
   {
-    path: 'inscricao',
+    path: 'inscricao-corrida/:id',
     component: InscricaoCorrida,
   },
 ];
