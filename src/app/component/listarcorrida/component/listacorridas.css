@@ -97,8 +97,9 @@ button {
   background-color: #5368e8;
   color: white;
   border: none;
-  border-radius: 5px;
-  padding: 9px 14px;
+  margin: auto;
+  border-radius: 10px;
+  padding: 9px 11px;
   cursor: pointer;
 }
 

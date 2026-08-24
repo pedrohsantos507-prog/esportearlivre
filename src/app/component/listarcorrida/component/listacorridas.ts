@@ -9,7 +9,7 @@ import { CorridaService } from '../../../service/corrida/corrida-service';
   templateUrl: './listacorridas.html',
   styleUrl: './listacorridas.css',
 })
-export class listacorridas {
+export class ListaCorridas {
   listaCorridas = signal<Corridas[]>([]);
 
   //DECLARAÇÃO CONSTRUTOR
@@ -18,7 +18,7 @@ export class listacorridas {
     private http: CorridaService,
   ) {}
 
-  //EXECUTAR INSTRUÇÕES AO CARREGAR CRIAR O COMPONENTE
+  //EXECUTAR INSTRUÇÕES AO CARREGAR O COMPONENTE
   ngOnInit() {
     this.listarcorridas();
   }
