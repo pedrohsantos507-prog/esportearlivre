@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Atleta } from '../models/atleta';
+import { Subscriber } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',

@@ -10,7 +10,7 @@ import { ActivatedRoute } from '@angular/router';
   templateUrl: './cadastrarcorrida.html',
   styleUrl: './cadastrarcorrida.css',
 })
-export class cadastrarCorrida {
+export class Cadastrarcorrida {
   id = 0;
   descricao_corrida: string = '';
   data_corrida: string = '';
