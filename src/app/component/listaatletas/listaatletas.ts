@@ -24,23 +24,8 @@ export class Listaatletas {
   ngOnInit() {
     this.listarAtletas();
   }
-  //calcular idade dos atletas
-  calcularIdade(dataNascimento: string): number {
-    const hoje = new Date();
-    const nascimento = new Date(dataNascimento);
-
-    let idade = hoje.getFullYear() - nascimento.getFullYear();
-
-    const mesAtual = hoje.getMonth();
-    const mesNascimento = nascimento.getMonth();
-
-    if (
-      mesAtual < mesNascimento ||
-      (mesAtual === mesNascimento && hoje.getDate() < nascimento.getDate())
-    ) {
-      idade--;
-    }
-    return idade;
+  calcularIdade(data_nascimento: string) {
+    return this.http.calcularIdade(data_nascimento);
   }
 
   //LISTAR OS ATLETAS

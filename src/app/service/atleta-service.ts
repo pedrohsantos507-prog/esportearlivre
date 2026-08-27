@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Atleta } from '../models/atleta';
-import { Subscriber } from 'rxjs';
+
 
 @Injectable({
   providedIn: 'root',
@@ -25,6 +25,24 @@ export class AtletaService {
     return this.http.get<Atleta[]>(urlApi);
   }
 
+  //calcular idade dos atletas
+  calcularIdade(dataNascimento: string): number {
+    const hoje = new Date();
+    const nascimento = new Date(dataNascimento);
+
+    let idade = hoje.getFullYear() - nascimento.getFullYear();
+
+    const mesAtual = hoje.getMonth();
+    const mesNascimento = nascimento.getMonth();
+
+    if (
+      mesAtual < mesNascimento ||
+      (mesAtual === mesNascimento && hoje.getDate() < nascimento.getDate())
+    ) {
+      idade--;
+    }
+    return idade;
+  }
   //LISTAR ATLETA
   listarAtleta(idAtleta: number): Observable<Atleta> {
     const urlApi = `https://6a7f6d923183f5fd884b1a61.mockapi.io/esportearlivre/atleta/${idAtleta}`;
