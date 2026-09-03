@@ -15,11 +15,11 @@ export class AtletaComponent {
   id = 0;
   nome = '';
   data_nascimento = '';
-  cpf = 0;
-  altura = 0;
-  peso = 0;
+  cpf = null as any;
+  altura = null as any;
+  peso = null as any;
   sexo = '';
-  cep = 0;
+  cep = null as any;
   rua_logradouro = '';
   bairro = '';
   cidade = '';

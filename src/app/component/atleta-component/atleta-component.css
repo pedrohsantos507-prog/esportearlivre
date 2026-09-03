@@ -1,92 +1,132 @@
 #div-form {
   width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 30px;
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
 #form-atleta {
-  width: 500px;
-  padding: 30px;
-  gap: flex;
   display: flex;
   flex-direction: column;
-
-  border: 1px solid #3675a8;
-  border-radius: 5px;
-
-  font-family: Arial, sans-serif;
 }
 
-#form-atleta label {
+#form-atleta > label {
   margin-top: 12px;
-  margin-bottom: 5px;
-  color: #3675a8;
-  font-weight: bold;
-}
-
-#form-atleta input[type="text"] {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px;
-
-  border: 1px solid #999;
-  border-radius: 3px;
-
+  margin-bottom: 6px;
   font-size: 14px;
+  font-weight: bold;
+  color: #24589b;
 }
 
-#form-atleta input[type="text"]:focus {
+.input01,
+.input02 {
+  width: 100%;
+  height: 38px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border: 1px solid #999;
+  border-radius: 4px;
+  font-size: 14px;
   outline: none;
-  border-color: #3675a8;
 }
+
+.input01:focus,
+.input02:focus {
+  border-color: #2463c5;
+  box-shadow: 0 0 3px rgba(36, 99, 197, 0.3);
+}
+
+.input01::placeholder,
+.input02::placeholder {
+  color: #888;
+}
+
+/* Opções de sexo */
 
 #opcoes-sexo {
   display: flex;
-  justify-content: center;
-  gap: 25px;
-
+  align-items: center;
+  gap: 15px;
   margin-top: 5px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
 }
 
 #opcoes-sexo label {
-  margin: 0;
-  font-weight: normal;
-  color: #333;
-
   display: flex;
   align-items: center;
   gap: 5px;
+  font-size: 14px;
+  color: #333;
+  font-weight: normal;
 }
+
+#opcoes-sexo input {
+  cursor: pointer;
+}
+
+/* Botões */
 
 #div-btns {
   display: flex;
   justify-content: center;
   gap: 15px;
-
   margin-top: 25px;
 }
 
-#div-btns button {
-  padding: 10px 20px;
+#btnAdd,
+#btnLimpar {
   border: none;
-  border-radius: 4px;
-
-  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 5px;
   font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 #btnAdd {
-  background-color: #3675a8;
+  background-color: #2878e8;
   color: white;
 }
 
+#btnAdd:hover {
+  background-color: #1764ce;
+}
+
 #btnLimpar {
-  background-color: #ccc;
+  background-color: #e0e0e0;
   color: #333;
 }
 
-#div-btns button:hover {
-  opacity: 0.8;
+#btnLimpar:hover {
+  background-color: #c8c8c8;
+}
+
+/* Ajuste para telas menores */
+
+@media (max-width: 600px) {
+  #div-form {
+    width: 95%;
+    padding: 20px;
+  }
+
+  #opcoes-sexo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  #div-btns {
+    flex-direction: column;
+  }
+
+  #btnAdd,
+  #btnLimpar {
+    width: 100%;
+  }
 }

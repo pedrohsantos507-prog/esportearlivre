@@ -26,8 +26,7 @@ export class AtletaService {
 
   //calculo IMC
   calcularIMC(atleta: Atleta) {
-    const alturaMetros = atleta.altura / 100
-    return atleta.peso / (alturaMetros * alturaMetros);
+    return atleta.peso / (atleta.altura * atleta.altura);
   }
 
   //situação IMC

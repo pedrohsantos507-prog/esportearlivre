@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { AtletaService } from '../../service/atleta-service';
 import { Atleta } from '../../models/atleta';
+import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-atleta-lista',
-  imports: [],
+  imports: [DecimalPipe],
   templateUrl: './listaatletas.html',
   styleUrl: './listaatletas.css',
 })
@@ -30,7 +31,15 @@ export class Listaatletas {
   }
   //CALCULAR IMC
   calcularIMC(atleta :Atleta) {
+    console.log ('atleta recebido', atleta)
+    console.log ('altura', atleta.altura)
+    console.log ('peso', atleta.peso)
     return this.http.calcularIMC(atleta)
+  }
+
+  calcularSituacaoIMC(atleta: Atleta) {
+    const imc = this.http.calcularIMC(atleta);
+    return this.http.situacaoIMC(imc);
   }
 
   //LISTAR OS ATLETAS
