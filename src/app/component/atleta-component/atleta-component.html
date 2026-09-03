@@ -15,7 +15,7 @@
     <input
       type="date"
       name="data"
-      [(ngModel)]="dataNascimento"
+      [(ngModel)]="data_nascimento"
       id="date"
       class="input01"
       required
@@ -39,7 +39,7 @@
       id="altura"
       class="input02"
       required
-      maxlength="3"
+      maxlength="4"
       placeholder="Informe sua altura"
     />
     <label for="peso">Peso</label>
@@ -50,7 +50,7 @@
       id="peso"
       class="input02"
       required
-      maxlength="3"
+      maxlength="4"
       placeholder="Informe seu peso"
     />
 
@@ -83,12 +83,12 @@
       maxlength="9"
       placeholder="Informe seu cep"
     />
-    <label for="rua-logradouro">Rua/logradouro</label>
+    <label for="rua_logradouro">Rua/logradouro</label>
     <input
       type="text"
-      name="rua-logradouro"
-      [(ngModel)]="ruaLogradouro"
-      id="rua-logradouro"
+      name="rua_logradouro"
+      [(ngModel)]="rua_logradouro"
+      id="rua_logradouro"
       class="input01"
       required
       maxlength="100"

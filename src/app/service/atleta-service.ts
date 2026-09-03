@@ -26,7 +26,8 @@ export class AtletaService {
 
   //calculo IMC
   calcularIMC(atleta: Atleta) {
-    return atleta.peso / (atleta.altura * atleta.altura);
+    const alturaMetros = atleta.altura / 100
+    return atleta.peso / (alturaMetros * alturaMetros);
   }
 
   //situação IMC
@@ -50,9 +51,9 @@ export class AtletaService {
   }
 
   //calcular idade dos atletas
-  calcularIdade(dataNascimento: string): number {
+  calcularIdade(data_nascimento: string): number {
     const hoje = new Date();
-    const nascimento = new Date(dataNascimento);
+    const nascimento = new Date(data_nascimento);
 
     let idade = hoje.getFullYear() - nascimento.getFullYear();
 

@@ -14,13 +14,13 @@ export class AtletaComponent {
   //DELCARAÇÃO DOS ATRIBUTOS DO COMPONENTE
   id = 0;
   nome = '';
-  dataNascimento = '';
+  data_nascimento = '';
   cpf = 0;
   altura = 0;
   peso = 0;
   sexo = '';
   cep = 0;
-  ruaLogradouro = '';
+  rua_logradouro = '';
   bairro = '';
   cidade = '';
   uf = '';
@@ -39,12 +39,12 @@ export class AtletaComponent {
   exibeDados() {
     console.log(
       this.nome,
-      this.dataNascimento,
+      this.data_nascimento,
       this.cpf,
       this.altura,
       this.peso,
       this.sexo,
-      this.ruaLogradouro,
+      this.rua_logradouro,
       this.bairro,
       this.cidade,
       this.uf,
@@ -65,13 +65,13 @@ export class AtletaComponent {
       next: (objAtleta) => {
         this.id = objAtleta.id;
         this.nome = objAtleta.nome;
-        this.dataNascimento = objAtleta.dataNascimento;
+        this.data_nascimento = objAtleta.data_nascimento;
         this.cpf = objAtleta.cpf;
         this.altura = objAtleta.altura;
         this.peso = objAtleta.peso;
         this.sexo = objAtleta.sexo;
         this.cep = objAtleta.cep;
-        this.ruaLogradouro = objAtleta.ruaLogradouro;
+        this.rua_logradouro = objAtleta.rua_logradouro;
         this.bairro = objAtleta.bairro;
         this.cidade = objAtleta.cidade;
         this.uf = objAtleta.uf;
@@ -87,13 +87,13 @@ export class AtletaComponent {
   enviaDadosAtleta() {
     const pessoaAtleta = new Atleta();
     pessoaAtleta.nome = this.nome;
-    pessoaAtleta.dataNascimento = this.dataNascimento;
+    pessoaAtleta.data_nascimento = this.data_nascimento;
     pessoaAtleta.cpf = this.cpf;
     pessoaAtleta.altura = this.altura;
     pessoaAtleta.peso = this.peso;
     pessoaAtleta.sexo = this.sexo;
     pessoaAtleta.cep = this.cep;
-    pessoaAtleta.ruaLogradouro = this.ruaLogradouro;
+    pessoaAtleta.rua_logradouro = this.rua_logradouro;
     pessoaAtleta.bairro = this.bairro;
     pessoaAtleta.cidade = this.cidade;
     pessoaAtleta.uf = this.uf;
@@ -138,13 +138,13 @@ export class AtletaComponent {
 
   limparAtributos() {
     this.nome = '';
-    this.dataNascimento = '';
+    this.data_nascimento = '';
     this.cpf = 0;
     this.altura = 0;
     this.peso = 0;
     this.sexo = '';
     this.cep = 0;
-    this.ruaLogradouro = '';
+    this.rua_logradouro = '';
     this.bairro = '';
     this.cidade = '';
     this.uf = '';
