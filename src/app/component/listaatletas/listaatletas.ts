@@ -24,8 +24,13 @@ export class Listaatletas {
   ngOnInit() {
     this.listarAtletas();
   }
+  //CALCULAR IDADE
   calcularIdade(data_nascimento: string) {
     return this.http.calcularIdade(data_nascimento);
+  }
+  //CALCULAR IMC
+  calcularIMC(atleta :Atleta) {
+    return this.http.calcularIMC(atleta)
   }
 
   //LISTAR OS ATLETAS
@@ -40,6 +45,10 @@ export class Listaatletas {
       },
     });
   }
+  //calcular a altura 
+
+
+
 
   //EXCLUIR ATLETA
   excluirAtleta(atleta: Atleta) {

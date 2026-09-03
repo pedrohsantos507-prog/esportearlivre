@@ -5,7 +5,7 @@
     @for (elem of Listaatletas(); track elem.id) {
       <div class="item-atletas">
         <span class="dados-atleta">
-          {{ elem.id }} - {{ elem.nome }} - idade: {{ calcularIdade(elem.dataNascimento) }} anos -
+          {{ elem.id }} - {{ elem.nome }} - idade: {{ calcularIdade(elem.dataNascimento) }} anos - IMC{{ calcularIMC(elem) }}
           {{ elem.cpf }} - {{ elem.sexo }} - {{ elem.cidade }} -{{ elem.uf }}
         </span>
         <span class="links-lista">
