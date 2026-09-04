@@ -79,11 +79,11 @@ export class AtletaComponent {
         this.cdr.detectChanges();
       },
       error: (msgErro) => {
-        console.log('Erro ao Listar  o atleta ', msgErro);
+        console.log('Erro ao Listar  o atleta ', msgErro.error);
       },
     });
   }
-
+  
   enviaDadosAtleta() {
     const pessoaAtleta = new Atleta();
     pessoaAtleta.nome = this.nome;
@@ -139,11 +139,11 @@ export class AtletaComponent {
   limparAtributos() {
     this.nome = '';
     this.data_nascimento = '';
-    this.cpf = 0;
-    this.altura = 0;
-    this.peso = 0;
+    this.cpf = null as any;
+    this.altura = null as any;
+    this.peso = null as any;
     this.sexo = '';
-    this.cep = 0;
+    this.cep = null as any;
     this.rua_logradouro = '';
     this.bairro = '';
     this.cidade = '';

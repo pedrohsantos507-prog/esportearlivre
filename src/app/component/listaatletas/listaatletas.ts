@@ -31,11 +31,13 @@ export class Listaatletas {
   }
   //CALCULAR IMC
   calcularIMC(atleta :Atleta) {
-    console.log ('atleta recebido', atleta)
-    console.log ('altura', atleta.altura)
-    console.log ('peso', atleta.peso)
-    return this.http.calcularIMC(atleta)
-  }
+      console.log('Atleta:', atleta);
+      console.log('Peso:', atleta.peso);
+      console.log('Altura:', atleta.altura);
+    
+      return this.http.calcularIMC(atleta);
+    }
+  
 
   calcularSituacaoIMC(atleta: Atleta) {
     const imc = this.http.calcularIMC(atleta);
